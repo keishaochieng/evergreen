@@ -9,8 +9,7 @@
 | Website | https://evergreen-chi-lake.vercel.app |
 | API | https://evergreen-e5cx.onrender.com |
 | Code | https://github.com/keishaochieng/evergreen |
-| System design document | https://claude.ai/artifact/Q9MQjSQb8MHUxps3JTcLLc |
-
+| System design document | System design document | [docs/system-design.pdf](docs/system-design.pdf) |
 The API runs on a free plan and sleeps when idle, so the first page load can take up to a minute.
 
 ## Demo logins
@@ -78,3 +77,4 @@ npm run test:e2e    # 12 end-to-end tests against a real database
 
 - [DEPLOYMENT.md](DEPLOYMENT.md): how it is deployed
 - [CONTRIBUTIONS.md](CONTRIBUTIONS.md): who did what
+- [System design document (PDF)](docs/system-design.pdf)
