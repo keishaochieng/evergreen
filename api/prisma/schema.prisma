@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  VENDOR
+  BUYER
+  ADMIN
+}
+
+enum ListingType {
+  EDIBLE
+  COMPOST
+}
+
+enum ListingStatus {
+  ACTIVE
+  REMOVED
+}
+
+enum ReservationStatus {
+  PENDING
+  CONFIRMED
+  COLLECTED
+  CANCELLED
+}
+
+model User {
+  id           Int           @id @default(autoincrement())
+  name         String
+  email        String        @unique
+  phone        String?
+  password     String
+  role         Role          @default(BUYER)
+  area         String?
+  listings     Listing[]
+  reservations Reservation[]
+}
+
+model Listing {
+  id           Int           @id @default(autoincrement())
+  vendor       User          @relation(fields: [vendorId], references: [id])
+  vendorId     Int
+  title        String
+  category     String
+  type         ListingType
+  quantity     Int
+  unit         String
+  price        Int           @default(0)
+  bestBefore   DateTime?
+  area         String
+  imageUrl     String?
+  status       ListingStatus @default(ACTIVE)
+  createdAt    DateTime      @default(now())
+  reservations Reservation[]
+}
+
+model Reservation {
+  id        Int               @id @default(autoincrement())
+  listing   Listing           @relation(fields: [listingId], references: [id])
+  listingId Int
+  buyer     User              @relation(fields: [buyerId], references: [id])
+  buyerId   Int
+  quantity  Int
+  status    ReservationStatus @default(PENDING)
+  createdAt DateTime          @default(now())
+  rating    Rating?
+}
+
+model Rating {
+  id            Int         @id @default(autoincrement())
+  reservation   Reservation @relation(fields: [reservationId], references: [id])
+  reservationId Int         @unique
+  stars         Int
+  comment       String?
+}
