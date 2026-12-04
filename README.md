@@ -6,9 +6,10 @@
 
 | | Link |
 |---|---|
+| Video demo|https://youtu.be/XAPtd0af6A0 |
 | Website | https://evergreen-chi-lake.vercel.app |
-| API | https://evergreen-e5cx.onrender.com |
-| Code | https://github.com/keishaochieng/evergreen |
+| API | https://evergreen-e5cx.onrender.com |  
+| Code | https://github.com/keishaochieng/evergreen | 
 | System design document | System design document | [docs/system-design.pdf](docs/system-design.pdf) |
 The API runs on a free plan and sleeps when idle, so the first page load can take up to a minute.
 
